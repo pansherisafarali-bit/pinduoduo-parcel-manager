@@ -1,152 +1,275 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>Мои посылки · Pinduoduo</title>
-<style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:rgba(24,36,55,.82);--panel2:#18263a;--text:#f2f6fc;--muted:#91a1b7;--line:rgba(178,198,225,.13);--blue:#79aaff;--green:#51d6a0;--amber:#ffc66d;--red:#ff8290;--shadow:0 18px 50px rgba(0,0,0,.24)}
-:root[data-theme="light"]{color-scheme:light;--bg:#f2f5fa;--panel:rgba(255,255,255,.88);--panel2:#eef2f8;--text:#172235;--muted:#718096;--line:rgba(46,67,98,.12);--blue:#3978df;--green:#14885e;--amber:#ad6a0c;--red:#c53d52;--shadow:0 14px 40px rgba(35,55,85,.08)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% -10%,rgba(72,124,220,.19),transparent 42%),radial-gradient(ellipse at 100% 20%,rgba(52,190,150,.10),transparent 35%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 0 calc(88px + env(safe-area-inset-bottom))}
-button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.wrap{width:min(760px,100%);margin:auto;padding:18px 16px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#548ff0,#3562bb);box-shadow:0 8px 24px #326ac455;font-size:22px}.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase}.brand h1{font-size:20px;margin:1px 0 0;letter-spacing:-.4px}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:10px 13px;backdrop-filter:blur(18px)}.iconbtn{width:42px;height:42px;font-size:17px}.hero{border:1px solid var(--line);border-radius:25px;padding:19px;background:linear-gradient(135deg,rgba(65,111,190,.24),rgba(36,55,82,.28)),var(--panel);box-shadow:var(--shadow);backdrop-filter:blur(20px)}.herohead{display:flex;justify-content:space-between;align-items:start}.hero .label{color:var(--muted);font-size:13px}.big{font-size:38px;font-weight:750;letter-spacing:-1.5px;margin:2px 0 12px}.pill{font-size:11px;border:1px solid var(--line);padding:6px 9px;border-radius:99px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:rgba(120,150,190,.09);border:1px solid var(--line);padding:11px;border-radius:16px;min-width:0}.stat b{display:block;font-size:20px;letter-spacing:-.5px}.stat span{font-size:11px;color:var(--muted)}.progressrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:16px 1px 7px}.progress{height:7px;border-radius:99px;background:rgba(140,160,190,.18);overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#4d8df1,#51d6a0);border-radius:99px;width:0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0 18px}.primary{background:linear-gradient(135deg,#568ff0,#386bc6);border:0;color:white;font-weight:650}.btn{padding:12px 14px;border-radius:14px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 11px}.sectionhead h2{font-size:17px;margin:0;letter-spacing:-.25px}.muted{color:var(--muted)}.search{position:relative;margin:0 0 12px}.search input,.field input,.field textarea,.field select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--text);outline:none}.search input{padding-left:42px}.search:before{content:"⌕";position:absolute;left:15px;top:7px;font-size:25px;color:var(--muted)}input:focus,textarea:focus,select:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 18%,transparent)}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;border-radius:99px;font-size:12px}.tab.active{background:color-mix(in srgb,var(--blue) 18%,var(--panel));border-color:color-mix(in srgb,var(--blue) 45%,var(--line));color:var(--text)}.list{display:grid;gap:9px}.item{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:13px 13px 12px;box-shadow:0 6px 20px rgba(0,0,0,.06);backdrop-filter:blur(16px)}.itemtop{display:flex;gap:10px;align-items:flex-start}.itemmain{flex:1;min-width:0}.itemname{font-weight:650;font-size:14px;overflow-wrap:anywhere}.code{font-size:11px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.status{font-size:10px;padding:5px 8px;border-radius:99px;white-space:nowrap;font-weight:650}.status.wait{color:var(--amber);background:color-mix(in srgb,var(--amber) 13%,transparent)}.status.got{color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent)}.status.trash{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}.meta{display:flex;flex-wrap:wrap;gap:7px 13px;color:var(--muted);font-size:11px;margin-top:10px}.itemactions{display:flex;gap:7px;margin-top:11px;border-top:1px solid var(--line);padding-top:9px}.mini{border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 10px;font-size:11px;color:var(--muted)}.mini.good{color:var(--green)}.mini.danger{color:var(--red)}.empty{text-align:center;padding:35px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:18px}.empty strong{display:block;color:var(--text);margin-bottom:4px}.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(24px);border-top:1px solid var(--line)}.nav{width:min(760px,100%);margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{border:0;background:transparent;color:var(--muted);padding:7px 3px;border-radius:12px;font-size:10px}.nav button span{display:block;font-size:18px;margin-bottom:2px}.nav button.active{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}.modal{position:fixed;inset:0;z-index:10;background:rgba(3,8,16,.68);display:none;align-items:flex-end;justify-content:center;padding:12px}.modal.show{display:flex}.sheet{width:min(600px,100%);max-height:92vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet h3{margin:0;font-size:18px}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px 2px}.field textarea{min-height:70px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sheetbuttons{display:flex;gap:8px;margin-top:17px}.sheetbuttons>*{flex:1}.notice{font-size:11px;color:var(--muted);margin:13px 2px 0}.hidden{display:none!important}.toast{position:fixed;z-index:20;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 15px;border-radius:99px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}.toast.on{opacity:1}.backuprow{display:flex;gap:8px;flex-wrap:wrap}.backuprow button{flex:1}.summaryline{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.summaryline:last-child{border:0}
-@media(min-width:600px){.wrap{padding-top:26px}.modal{align-items:center}.sheet{border-radius:24px}.hero{padding:23px}.item{padding:15px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Личный менеджер заказов и посылок Pinduoduo">
+  <title>Мои посылки</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--text:#edf3ff;--muted:#9aa9c0;--line:#26364f;--accent:#7c9cff;--good:#39c98a;--warn:#f4b84e;--bad:#f07878;--shadow:0 12px 32px #0004}
+    :root.light{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--panel2:#eef3fb;--text:#172235;--muted:#66758c;--line:#dce4f0;--accent:#4269dc;--good:#16885a;--warn:#a76a00;--bad:#c44444;--shadow:0 12px 30px #23334b12}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .wrap{max-width:1050px;margin:auto;padding:20px 16px 90px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#7196ff,#9a6bfa);display:grid;place-items:center;font-size:23px;box-shadow:var(--shadow)}
+    h1{font-size:23px;margin:0;letter-spacing:-.5px}.sub{color:var(--muted);font-size:12px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px;font-weight:650}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{color:var(--bad)}.btn.small{padding:7px 10px;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+    .stat b{display:block;font-size:24px;margin-top:3px}.stat span{color:var(--muted);font-size:12px}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.field{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 12px;min-width:0}
+    .search{flex:1;min-width:180px}.search-row{display:flex;gap:8px;flex:1;min-width:min(100%,280px)}.tracking-row{display:flex;gap:7px}.tracking-row input{flex:1;min-width:0}.scan-field-btn{white-space:nowrap}.toolbar select{min-width:145px}
+    .list{display:grid;gap:10px}.parcel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}
+    .parcel-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.parcel h3{margin:0 0 5px;font-size:16px;overflow-wrap:anywhere}
+    .code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);overflow-wrap:anywhere}
+    .badge{white-space:nowrap;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:750;background:var(--panel2);color:var(--warn)}
+    .badge.received{color:var(--good)}.badge.archived{color:var(--muted)}
+    .meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px;margin:12px 0}
+    .note{font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+    .empty{text-align:center;padding:40px 18px;background:var(--panel);border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+    .section-title{font-size:16px;margin:22px 0 10px}
+    dialog{border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);width:min(620px,calc(100% - 24px));max-height:90vh;padding:0;box-shadow:var(--shadow)}
+    dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.modal-head{padding:18px 18px 8px;display:flex;justify-content:space-between;align-items:center}
+    .modal-body{padding:10px 18px 18px;overflow:auto}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    label{display:grid;gap:6px;font-size:12px;color:var(--muted)}label.full{grid-column:1/-1}
+    input,select,textarea{width:100%}textarea{min-height:76px;resize:vertical}
+    .modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:15px}
+    .hint{font-size:12px;color:var(--muted);margin-top:10px}.hidden{display:none!important}
+    footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
+    @media(max-width:650px){.search-row{width:100%}.search-row .btn{white-space:nowrap;padding:9px 10px}.tracking-row{align-items:stretch}.tracking-row .btn{padding:9px 10px}.wrap{padding:15px 12px 80px}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.btn{padding:9px 11px}.form-grid{grid-template-columns:1fr}.label.full{grid-column:auto}.parcel{padding:13px}.parcel-top{align-items:flex-start}}
+  </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="logo">📦</div><div><div class="eyebrow">Личный трекер</div><h1>Мои посылки</h1></div></div><button class="iconbtn" id="themeBtn" title="Сменить тему">☼</button></header>
-<section class="hero">
- <div class="herohead"><div><div class="label">Все отправления</div><div class="big" id="total">0</div></div><div class="pill">PINDUODUO · CHINA</div></div>
- <div class="stats">
-  <div class="stat"><b id="waitingCount">0</b><span>В пути</span></div>
-  <div class="stat"><b id="receivedCount">0</b><span>Получено</span></div>
-  <div class="stat"><b id="weightTotal">—</b><span>Общий вес, кг</span></div>
- </div>
- <div class="progressrow"><span>Получено</span><b id="progressText">0%</b></div><div class="progress"><i id="progressBar"></i></div>
-</section>
-<div class="actions"><button class="btn primary" id="addBtn">＋ Добавить посылку</button><button class="btn" id="backupQuick">⇧ Резервная копия</button></div>
-<section id="listPage">
- <div class="sectionhead"><h2 id="listTitle">Мои отправления</h2><span class="muted" id="shownCount" style="font-size:11px"></span></div>
- <div class="search"><input id="search" type="search" placeholder="Поиск по товару или трек-коду"></div>
- <div class="tabs" id="tabs">
-  <button class="tab active" data-filter="all">Все</button><button class="tab" data-filter="waiting">В пути</button><button class="tab" data-filter="received">Получены</button><button class="tab" data-filter="trash">Корзина</button>
- </div>
- <div class="list" id="items"></div>
-</section>
-<section id="statsPage" class="hidden">
- <div class="sectionhead"><h2>Статистика</h2></div>
- <div class="item">
-  <div class="summaryline"><span class="muted">Всего активных посылок</span><b id="sTotal">0</b></div>
-  <div class="summaryline"><span class="muted">Ожидают получения</span><b id="sWait">0</b></div>
-  <div class="summaryline"><span class="muted">Уже получено</span><b id="sGot">0</b></div>
-  <div class="summaryline"><span class="muted">Общий вес (введённый)</span><b id="sWeight">0 кг</b></div>
-  <div class="summaryline"><span class="muted">Сумма стоимости товаров</span><b id="sCost">—</b></div>
- </div>
- <p class="notice">Статистика считается по активным посылкам. Удалённые записи находятся в корзине и не теряются до окончательного удаления.</p>
-</section>
-<section id="settingsPage" class="hidden">
- <div class="sectionhead"><h2>Данные и настройки</h2></div>
- <div class="item"><b>Резервная копия</b><p class="muted" style="font-size:12px">Сохраняй файл JSON после важных изменений. Его можно импортировать на этом или другом устройстве.</p><div class="backuprow"><button class="btn primary" id="exportBtn">Экспортировать</button><button class="btn" id="importBtn">Импортировать</button><input type="file" id="importFile" accept=".json,application/json" class="hidden"></div></div>
- <div class="item" style="margin-top:10px"><b>Валюта и тариф карго</b><div class="field"><label>Валюта стоимости товаров</label><select id="currency"><option value="CNY">Юань (CNY)</option><option value="TJS">Сомони (TJS)</option><option value="USD">Доллар (USD)</option></select></div><div class="field"><label>Тариф карго за 1 кг (сомони), необязательно</label><input id="rate" type="number" min="0" step="0.01" placeholder="Например, 18"></div><button class="btn primary" id="saveSettings">Сохранить настройки</button></div>
- <div class="item" style="margin-top:10px"><b>О данных</b><p class="muted" style="font-size:12px">Данные хранятся локально в браузере этого устройства. Не очищай данные сайта/браузера без резервной копии. Для переноса используй экспорт и импорт.</p><button class="mini danger" id="resetBtn">Сбросить приложение</button></div>
-</section>
+  <header>
+    <div class="brand"><div class="logo">📦</div><div><h1>Мои посылки</h1><div class="sub">Личный менеджер заказов Pinduoduo</div></div></div>
+    <div class="actions">
+      <button class="btn small" id="themeBtn" title="Сменить тему">☀️</button>
+      <button class="btn small" id="backupBtn">Резервная копия</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span>Всего посылок</span><b id="sTotal">0</b></div>
+    <div class="stat"><span>Ожидают</span><b id="sWaiting">0</b></div>
+    <div class="stat"><span>Получено</span><b id="sReceived">0</b></div>
+    <div class="stat"><span>Общий вес</span><b id="sWeight">0 кг</b></div>
+  </section>
+
+  <div class="actions">
+    <button class="btn primary" id="addBtn">＋ Добавить посылку</button>
+    <button class="btn" id="rateBtn">⚖️ Калькулятор доставки</button>
+    <button class="btn" id="trashBtn">🗑 Корзина <span id="trashCount"></span></button>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-row"><input class="field search" id="search" placeholder="Поиск по трек-коду, товару, заметке…"><button class="btn" id="scanSearchBtn" type="button" aria-label="Сканировать для поиска">▦ Сканировать</button></div>
+    <select class="field" id="filter">
+      <option value="all">Все посылки</option><option value="waiting">Ожидают</option><option value="received">Получено</option><option value="archived">Архив</option>
+    </select>
+    <select class="field" id="sort">
+      <option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="weight">По весу</option><option value="name">По названию</option>
+    </select>
+  </div>
+
+  <h2 class="section-title" id="listTitle">Мои заказы</h2>
+  <main class="list" id="parcelList"></main>
+  <footer>Данные хранятся на этом устройстве. Регулярно сохраняй резервную копию JSON.</footer>
 </div>
-<footer class="bottom"><nav class="nav"><button class="active" data-page="list"><span>▦</span>Посылки</button><button data-page="stats"><span>◷</span>Статистика</button><button data-page="settings"><span>⚙</span>Настройки</button><button id="navAdd"><span>＋</span>Добавить</button></nav></footer>
-<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h3 id="modalTitle">Новая посылка</h3><button class="iconbtn" id="closeModal">×</button></div><form id="parcelForm">
- <input type="hidden" id="editId">
- <div class="field"><label>Название товара *</label><input id="name" required maxlength="180" placeholder="Например, детский ночник"></div>
- <div class="field"><label>Трек-код *</label><input id="code" required maxlength="100" placeholder="Номер отслеживания"></div>
- <div class="grid2"><div class="field"><label>Дата заказа</label><input id="orderDate" type="date"></div><div class="field"><label>Дата отправки</label><input id="shipDate" type="date"></div></div>
- <div class="grid2"><div class="field"><label>Дата получения</label><input id="receiveDate" type="date"></div><div class="field"><label>Статус</label><select id="status"><option value="waiting">В пути</option><option value="received">Получено</option></select></div></div>
- <div class="grid2"><div class="field"><label>Вес, кг</label><input id="weight" type="number" min="0" step="0.001" placeholder="0.500"></div><div class="field"><label>Цена товара</label><input id="cost" type="number" min="0" step="0.01" placeholder="0.00"></div></div>
- <div class="field"><label>Заметка (необязательно)</label><textarea id="note" placeholder="Размер, цвет, заказ, особые сведения…"></textarea></div>
- <div class="sheetbuttons"><button type="button" class="btn" id="cancelBtn">Отмена</button><button type="submit" class="btn primary">Сохранить</button></div>
- </form></div></div>
-<div class="toast" id="toast"></div>
+
+<dialog id="parcelDialog">
+  <div class="modal-head"><strong id="dialogTitle">Новая посылка</strong><button class="btn small" type="button" data-close="parcelDialog">✕</button></div>
+  <div class="modal-body">
+    <form id="parcelForm">
+      <input type="hidden" id="editId">
+      <div class="form-grid">
+        <label>Название товара<input class="field" id="itemName" placeholder="Например, фонарь"></label>
+        <label>Трек-код *<div class="tracking-row"><input class="field" id="tracking" required placeholder="Введите или отсканируйте код"><button class="btn scan-field-btn" id="scanTrackingBtn" type="button">▦ Сканировать</button></div></label>
+        <label>Вес, кг<input class="field" id="weight" type="number" min="0" step="0.001" placeholder="0.500"></label>
+        <label>Стоимость товара, ¥ (CNY)<input class="field" id="price" type="number" min="0" step="0.01" placeholder="0"></label>
+        <label>Дата заказа<input class="field" id="orderDate" type="date"></label>
+        <label>Дата отправки<input class="field" id="shipDate" type="date"></label>
+        <label>Дата получения<input class="field" id="receivedDate" type="date"></label>
+        <label>Статус<select class="field" id="status"><option value="waiting">Ожидает</option><option value="received">Получено</option></select></label>
+        <label class="full">Заметка<textarea class="field" id="notes" placeholder="Размер, цвет, продавец, упаковка и т. д."></textarea></label>
+      </div>
+      <div class="modal-actions"><button class="btn" type="button" data-close="parcelDialog">Отмена</button><button class="btn primary" type="submit">Сохранить</button></div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="scanDialog">
+  <div class="modal-head"><strong>Сканирование штрихкода</strong><button class="btn small" type="button" id="closeScanBtn">✕</button></div>
+  <div class="modal-body">
+    <video id="scanVideo" playsinline muted style="width:100%;max-height:48vh;object-fit:cover;background:#000;border-radius:14px"></video>
+    <p class="hint" id="scanStatus">Разреши доступ к камере. Наведи её на штрихкод или QR-код посылки.</p>
+    <div class="modal-actions"><button class="btn" type="button" id="stopScanBtn">Остановить камеру</button></div>
+    <p class="hint">Поддерживаются форматы, которые распознаёт браузер телефона (например QR, Code 128, EAN). Если камера не запускается, проверь разрешение камеры для браузера.</p>
+  </div>
+</dialog>
+
+<dialog id="rateDialog">
+  <div class="modal-head"><strong>Калькулятор доставки</strong><button class="btn small" type="button" data-close="rateDialog">✕</button></div>
+  <div class="modal-body">
+    <div class="form-grid">
+      <label>Общий вес, кг<input class="field" id="calcWeight" type="number" min="0" step="0.001" value="1"></label>
+      <label>Цена за 1 кг, $<input class="field" id="calcRate" type="number" min="0" step="0.01" value="1.99"></label>
+      <label>Курс доллара к сомони<input class="field" id="calcFx" type="number" min="0" step="0.001" value="9.3"></label>
+    </div>
+    <h2 id="calcResult" style="margin:18px 0 4px">—</h2><div class="hint">Расчёт ориентировочный. Укажи актуальный тариф и курс вручную.</div>
+    <div class="modal-actions"><button class="btn primary" id="calcBtn">Рассчитать</button></div>
+  </div>
+</dialog>
+
+<dialog id="backupDialog">
+  <div class="modal-head"><strong>Резервная копия</strong><button class="btn small" type="button" data-close="backupDialog">✕</button></div>
+  <div class="modal-body">
+    <p>Сохрани файл JSON, чтобы не потерять посылки при очистке браузера или смене телефона.</p>
+    <div class="actions"><button class="btn primary" id="exportBtn">⬇ Экспортировать данные</button><label class="btn" style="display:inline-flex;align-items:center">⬆ Восстановить из файла<input id="importFile" type="file" accept="application/json,.json" hidden></label></div>
+    <p class="hint">Импорт заменит текущий список посылок. Перед импортом рекомендуется сделать экспорт.</p>
+  </div>
+</dialog>
+
 <script>
-const ORIGINAL = [];
-const KEY='pdd_tracker_v3';
-const oldKey='pdd2';
-let db={items:[],currency:'CNY',rate:''},filter='all',page='list';
-const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function cleanItem(x){return {id:x.id||uid(),name:String(x.name||''),code:String(x.code||''),status:x.status==='received'||x.status===1?'received':'waiting',orderDate:x.orderDate||'',shipDate:x.shipDate||'',receiveDate:x.receiveDate||'',weight:x.weight??'',cost:x.cost??'',note:x.note||'',deleted:!!x.deleted,createdAt:x.createdAt||Date.now()}}
-function load(){
- try{const raw=localStorage.getItem(KEY);if(raw){const v=JSON.parse(raw);db={...db,...v};db.items=(v.items||[]).map(cleanItem);return}}
- catch(e){}
- let legacy=null;try{legacy=JSON.parse(localStorage.getItem(oldKey))}catch(e){}
- const source=Array.isArray(legacy)?legacy:ORIGINAL.map(([name,code,status])=>({name,code,status}));
- db.items=source.map(x=>Array.isArray(x)?cleanItem({name:x[0],code:x[1],status:x[2]}):cleanItem(x));
- save();
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('Не удалось сохранить. Сделай резервную копию.')}render()}
-function toast(s){$('toast').textContent=s;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)}
-function active(){return db.items.filter(x=>!x.deleted)}
-function fmtDate(s){if(!s)return '';const [y,m,d]=s.split('-');return `${d}.${m}.${y}`}
-function num(v){return Number(v)||0}
-function render(){
- const a=active(),w=a.filter(x=>x.status==='waiting'),r=a.filter(x=>x.status==='received'),weight=a.reduce((s,x)=>s+num(x.weight),0),pct=a.length?Math.round(r.length/a.length*100):0;
- $('total').textContent=a.length;$('waitingCount').textContent=w.length;$('receivedCount').textContent=r.length;$('weightTotal').textContent=weight?weight.toFixed(3).replace(/0+$/,'').replace(/\.$/,''):'—';$('progressText').textContent=pct+'%';$('progressBar').style.width=pct+'%';
- $('sTotal').textContent=a.length;$('sWait').textContent=w.length;$('sGot').textContent=r.length;$('sWeight').textContent=weight.toFixed(3)+' кг';
- const costs=a.reduce((s,x)=>s+num(x.cost),0);$('sCost').textContent=costs?costs.toFixed(2)+' '+db.currency:'—';
- const q=$('search').value.trim().toLowerCase();
- let rows=db.items.filter(x=>filter==='trash'?x.deleted:!x.deleted&&(filter==='all'||x.status===filter));
- rows=rows.filter(x=>(x.name+' '+x.code+' '+x.note).toLowerCase().includes(q)).sort((a,b)=>b.createdAt-a.createdAt);
- $('shownCount').textContent=rows.length+' шт.';
- $('listTitle').textContent=filter==='trash'?'Корзина':filter==='received'?'Полученные':filter==='waiting'?'В пути':'Все посылки';
- $('items').innerHTML='';
- if(!rows.length){$('items').innerHTML='<div class="empty"><strong>Здесь пока пусто</strong>Добавь посылку или измени фильтр.</div>';return}
- const groups=new Map();
- rows.sort((a,b)=>(b.orderDate||'').localeCompare(a.orderDate||'')||b.createdAt-a.createdAt);
- rows.forEach(x=>{const key=x.orderDate||'unknown';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)});
- for(const [groupDate,groupItems] of groups){
-  const heading=document.createElement('div');heading.className='sectionhead';heading.style.margin='13px 2px 2px';
-  const label=groupDate==='unknown'?'Дата заказа не указана':'Заказ от '+fmtDate(groupDate);
-  heading.innerHTML=`<h2 style="font-size:12px;color:var(--muted);font-weight:650">${label}</h2><span class="muted" style="font-size:10px">${groupItems.length} шт.</span>`;
-  $('items').append(heading);
-  groupItems.forEach(x=>{
-  const el=document.createElement('article');el.className='item';
-  const badge=x.deleted?'<span class="status trash">В корзине</span>':x.status==='received'?'<span class="status got">Получено</span>':'<span class="status wait">В пути</span>';
-  const meta=[];if(x.orderDate)meta.push('🛒 Заказ: '+fmtDate(x.orderDate));if(x.shipDate)meta.push('🚚 Отправка: '+fmtDate(x.shipDate));if(x.receiveDate)meta.push('✓ Получено: '+fmtDate(x.receiveDate));if(x.weight)meta.push('⚖ '+x.weight+' кг');if(x.cost)meta.push('¥ '+x.cost);
-  el.innerHTML=`<div class="itemtop"><div class="itemmain"><div class="itemname"></div><div class="code"></div></div>${badge}</div><div class="meta">${meta.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${x.note?`<div class="notice">${esc(x.note)}</div>`:''}<div class="itemactions"></div>`;
-  el.querySelector('.itemname').textContent=x.name;el.querySelector('.code').textContent=x.code;
-  const acts=el.querySelector('.itemactions');
-  const add=(label,cls,fn)=>{const b=document.createElement('button');b.className='mini '+(cls||'');b.textContent=label;b.onclick=fn;acts.append(b)};
-  add('Копировать код','',()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(x.code).then(()=>toast('Трек-код скопирован')).catch(()=>toast(x.code));else toast(x.code)});
-  if(x.deleted){add('Восстановить','good',()=>{x.deleted=false;save();toast('Посылка восстановлена')});add('Удалить навсегда','danger',()=>{if(confirm('Удалить эту запись навсегда?')){db.items=db.items.filter(y=>y.id!==x.id);save()}})}
-  else{add('Изменить','',()=>openForm(x));add(x.status==='waiting'?'Отметить полученной':'Вернуть в путь','good',()=>{x.status=x.status==='waiting'?'received':'waiting';if(x.status==='received'&&!x.receiveDate)x.receiveDate=today();if(x.status==='waiting')x.receiveDate='';save()});add('В корзину','danger',()=>{x.deleted=true;save();toast('Перемещено в корзину')})}
-  $('items').append(el);
-  });
- }
-}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openForm(x=null){
- $('parcelForm').reset();$('editId').value=x?.id||'';$('modalTitle').textContent=x?'Изменить посылку':'Добавить посылку';
- $('name').value=x?.name||'';$('code').value=x?.code||'';$('orderDate').value=x?.orderDate||today();$('shipDate').value=x?.shipDate||'';$('receiveDate').value=x?.receiveDate||'';$('status').value=x?.status||'waiting';$('weight').value=x?.weight??'';$('cost').value=x?.cost??'';$('note').value=x?.note||'';
- $('modal').classList.add('show');setTimeout(()=>$('name').focus(),100)
-}
-function closeForm(){$('modal').classList.remove('show')}
-$('parcelForm').onsubmit=e=>{e.preventDefault();const id=$('editId').value,old=db.items.find(x=>x.id===id);const item=cleanItem({id:id||uid(),name:$('name').value.trim(),code:$('code').value.trim(),orderDate:$('orderDate').value,shipDate:$('shipDate').value,receiveDate:$('receiveDate').value,status:$('status').value,weight:$('weight').value,cost:$('cost').value,note:$('note').value,createdAt:old?.createdAt||Date.now(),deleted:old?.deleted||false});if(!item.name||!item.code)return;if(old)Object.assign(old,item);else db.items.unshift(item);closeForm();save();toast(old?'Изменения сохранены':'Посылка добавлена')};
-$('addBtn').onclick=$('navAdd').onclick=()=>openForm();$('closeModal').onclick=$('cancelBtn').onclick=closeForm;$('modal').onclick=e=>{if(e.target===$('modal'))closeForm()};
-$('search').oninput=render;
-$('tabs').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));render()};
-document.querySelector('.nav').onclick=e=>{const b=e.target.closest('[data-page]');if(!b)return;page=b.dataset.page;document.querySelectorAll('.nav [data-page]').forEach(t=>t.classList.toggle('active',t===b));$('listPage').classList.toggle('hidden',page!=='list');$('statsPage').classList.toggle('hidden',page!=='stats');$('settingsPage').classList.toggle('hidden',page!=='settings');if(page==='list')render()};
-function exportData(){const blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Мои-посылки-Pinduoduo-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Резервная копия создана')}
-$('exportBtn').onclick=$('backupQuick').onclick=exportData;
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!Array.isArray(incoming.items))throw Error();if(!confirm('Импорт заменит текущий список. Перед этим рекомендуется сделать экспорт. Продолжить?'))return;db={...db,...incoming,items:incoming.items.map(cleanItem)};save();toast('Данные импортированы')}catch(err){alert('Не удалось прочитать резервную копию.')}e.target.value=''};
-$('saveSettings').onclick=()=>{db.currency=$('currency').value;db.rate=$('rate').value;save();toast('Настройки сохранены')};
-$('currency').value=db.currency||'CNY';$('rate').value=db.rate||'';
-$('resetBtn').onclick=()=>{if(confirm('Сбросить все данные этого трекера? Сначала обязательно сделай резервную копию.')){localStorage.removeItem(KEY);location.reload()}};
-$('themeBtn').onclick=()=>{const root=document.documentElement;const next=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=next;localStorage.setItem('pdd_theme',next)};
-const savedTheme=localStorage.getItem('pdd_theme');if(savedTheme)document.documentElement.dataset.theme=savedTheme;
-load();render();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
+(() => {
+  const KEY='pinduoduo_parcels_v1', THEME='parcel_theme_v1';
+  let parcels=load(), showTrash=false;
+  const $=id=>document.getElementById(id);
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+  function save(){localStorage.setItem(KEY,JSON.stringify(parcels));render()}
+  function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+  function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function fmt(n,d=3){return Number(n||0).toLocaleString('ru-RU',{maximumFractionDigits:d})}
+  function date(v){return v?new Date(v+'T00:00:00').toLocaleDateString('ru-RU'):'—'}
+  function render(){
+    const active=parcels.filter(p=>!p.deletedAt), deleted=parcels.filter(p=>p.deletedAt);
+    $('sTotal').textContent=active.length;
+    $('sWaiting').textContent=active.filter(p=>p.status==='waiting'&&!p.archived).length;
+    $('sReceived').textContent=active.filter(p=>p.status==='received'&&!p.archived).length;
+    $('sWeight').textContent=fmt(active.reduce((s,p)=>s+(+p.weight||0),0))+' кг';
+    $('trashCount').textContent=deleted.length?'('+deleted.length+')':'';
+    const q=$('search').value.trim().toLowerCase(), f=$('filter').value, sort=$('sort').value;
+    let rows=showTrash?deleted:active.filter(p=>{
+      if(f==='waiting'&&(p.status!=='waiting'||p.archived))return false;
+      if(f==='received'&&(p.status!=='received'||p.archived))return false;
+      if(f==='archived'&&!p.archived)return false;
+      if(f==='all'&&p.archived)return false;
+      return true;
+    });
+    rows=rows.filter(p=>[p.itemName,p.tracking,p.notes].some(x=>String(x||'').toLowerCase().includes(q)));
+    rows.sort((a,b)=>sort==='old'?(a.createdAt||0)-(b.createdAt||0):sort==='weight'?(+b.weight||0)-(+a.weight||0):sort==='name'?String(a.itemName).localeCompare(String(b.itemName),'ru'):(b.createdAt||0)-(a.createdAt||0));
+    $('listTitle').textContent=showTrash?'Корзина':f==='waiting'?'Ожидают':f==='received'?'Получено':f==='archived'?'Архив':'Мои заказы';
+    $('parcelList').innerHTML=rows.length?rows.map(p=>{
+      const badge=p.deletedAt?'В корзине':p.archived?'Архив':p.status==='received'?'Получено':'Ожидает';
+      return `<article class="parcel">
+        <div class="parcel-top"><div><h3>${esc(p.itemName||'Посылка без названия')}</h3><div class="code">${esc(p.tracking)}</div></div><span class="badge ${p.status==='received'&&!p.archived?'received':''} ${p.archived?'archived':''}">${badge}</span></div>
+        <div class="meta"><span>⚖️ ${fmt(p.weight)} кг</span><span>💴 ${fmt(p.price,2)} ¥</span><span>Заказ: ${date(p.orderDate)}</span><span>Отправка: ${date(p.shipDate)}</span>${p.receivedDate?`<span>Получено: ${date(p.receivedDate)}</span>`:''}</div>
+        ${p.notes?`<div class="note">${esc(p.notes)}</div>`:''}
+        <div class="card-actions">${p.deletedAt?`<button class="btn small" data-act="restore" data-id="${p.id}">Восстановить</button><button class="btn small danger" data-act="purge" data-id="${p.id}">Удалить навсегда</button>`:
+        `<button class="btn small" data-act="copy" data-id="${p.id}">Копировать трек</button><button class="btn small" data-act="edit" data-id="${p.id}">Изменить</button><button class="btn small" data-act="toggle" data-id="${p.id}">${p.status==='received'?'Вернуть в ожидание':'Отметить полученной'}</button><button class="btn small" data-act="archive" data-id="${p.id}">${p.archived?'Из архива':'В архив'}</button><button class="btn small danger" data-act="delete" data-id="${p.id}">В корзину</button>`}</div>
+      </article>`;
+    }).join(''):`<div class="empty">${showTrash?'Корзина пуста.':'Пока нет посылок. Нажми «Добавить посылку», чтобы внести первый заказ.'}</div>`;
+  }
+  function openEdit(p){
+    $('parcelForm').reset();$('editId').value=p?.id||'';
+    $('dialogTitle').textContent=p?'Изменить посылку':'Новая посылка';
+    for(const k of ['itemName','tracking','weight','price','orderDate','shipDate','receivedDate','status','notes'])$(k).value=p?.[k]??(k==='status'?'waiting':'');
+    $('parcelDialog').showModal();
+  }
+  let scanStream=null, scanTimer=null, scanTarget='tracking', scanBusy=false;
+  const scanDialog=$('scanDialog'), scanVideo=$('scanVideo');
+  async function stopScanner(){
+    if(scanTimer){clearTimeout(scanTimer);scanTimer=null}
+    if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
+    scanVideo.srcObject=null;scanBusy=false;
+  }
+  async function openScanner(target){
+    scanTarget=target; $('scanStatus').textContent='Запрашиваем доступ к камере…';
+    scanDialog.showModal();
+    if(!navigator.mediaDevices?.getUserMedia){$('scanStatus').textContent='Этот браузер не поддерживает доступ к камере. Открой сайт в актуальном Chrome и проверь разрешение камеры.';return}
+    if(!('BarcodeDetector' in window)){ $('scanStatus').textContent='Встроенный сканер штрихкодов не поддерживается этим браузером. Попробуй актуальный Chrome на Android. Можно закрыть окно и ввести код вручную.';return}
+    try{
+      const formats=await BarcodeDetector.getSupportedFormats();
+      const wanted=['code_128','code_39','code_93','codabar','ean_13','ean_8','itf','upc_a','upc_e','qr_code','data_matrix','pdf417'];
+      const supported=wanted.filter(f=>formats.includes(f));
+      const detector=new BarcodeDetector({formats:supported.length?supported:formats});
+      scanStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}});
+      scanVideo.srcObject=scanStream; await scanVideo.play();
+      $('scanStatus').textContent='Камера включена. Наведи её на штрихкод или QR-код.';
+      scanBusy=true;
+      const detect=async()=>{
+        if(!scanBusy||!scanStream)return;
+        try{
+          if(scanVideo.readyState>=2){
+            const codes=await detector.detect(scanVideo);
+            if(codes.length){
+              const value=String(codes[0].rawValue||'').trim();
+              if(value){
+                const targetEl=$(scanTarget);
+                targetEl.value=value;
+                targetEl.dispatchEvent(new Event('input',{bubbles:true}));
+                $('scanStatus').textContent='Код распознан: '+value;
+                await stopScanner();
+                setTimeout(()=>{if(scanDialog.open)scanDialog.close()},450);
+                if(scanTarget==='tracking')targetEl.focus();
+                return;
+              }
+            }
+          }
+        }catch(err){}
+        scanTimer=setTimeout(detect,180);
+      };
+      detect();
+    }catch(err){
+      await stopScanner();
+      $('scanStatus').textContent=err?.name==='NotAllowedError'?'Нет доступа к камере. Разреши камеру для сайта в настройках браузера.':'Не удалось запустить камеру. Проверь, что она не используется другим приложением, и попробуй снова.';
+    }
+  }
+  $('scanTrackingBtn').onclick=()=>openScanner('tracking');
+  $('scanSearchBtn').onclick=()=>openScanner('search');
+  $('closeScanBtn').onclick=async()=>{await stopScanner();scanDialog.close()};
+  $('stopScanBtn').onclick=stopScanner;
+  scanDialog.addEventListener('close',stopScanner);
+  $('addBtn').onclick=()=>openEdit();
+  $('parcelForm').onsubmit=e=>{
+    e.preventDefault();const id=$('editId').value, old=parcels.find(p=>p.id===id);
+    const p={id:id||uid(),createdAt:old?.createdAt||Date.now(),archived:old?.archived||false,...Object.fromEntries(['itemName','tracking','weight','price','orderDate','shipDate','receivedDate','status','notes'].map(k=>[k,$(k).value.trim()]))};
+    p.weight=Number(p.weight)||0;p.price=Number(p.price)||0;
+    if(!p.tracking){alert('Введи трек-код.');return}
+    if(old)parcels=parcels.map(x=>x.id===id?p:x);else parcels.unshift(p);
+    $('parcelDialog').close();save();
+  };
+  $('parcelList').onclick=async e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;
+    const p=parcels.find(x=>x.id===b.dataset.id);if(!p)return;
+    switch(b.dataset.act){
+      case'copy':try{await navigator.clipboard.writeText(p.tracking);b.textContent='Скопировано ✓'}catch{prompt('Скопируй трек-код:',p.tracking)}break;
+      case'edit':openEdit(p);break;
+      case'toggle':p.status=p.status==='received'?'waiting':'received';if(p.status==='received'&&!p.receivedDate)p.receivedDate=new Date().toISOString().slice(0,10);if(p.status==='waiting')p.receivedDate='';save();break;
+      case'archive':p.archived=!p.archived;save();break;
+      case'delete':if(confirm('Переместить посылку в корзину?'))p.deletedAt=Date.now();save();break;
+      case'restore':delete p.deletedAt;save();break;
+      case'purge':if(confirm('Удалить навсегда? Это действие нельзя отменить.'))parcels=parcels.filter(x=>x.id!==p.id);save();break;
+    }
+  };
+  $('search').oninput=render;$('filter').onchange=render;$('sort').onchange=render;
+  $('trashBtn').onclick=()=>{showTrash=!showTrash;$('trashBtn').textContent=showTrash?'← К списку':'🗑 Корзина '+($('trashCount').textContent||'');$('filter').disabled=showTrash;render()};
+  $('rateBtn').onclick=()=>{$('rateDialog').showModal();calc()};
+  function calc(){const total=(+$('calcWeight').value||0)*(+$('calcRate').value||0)*(+$('calcFx').value||0);$('calcResult').textContent=fmt(total,2)+' сомони'}
+  $('calcBtn').onclick=calc;['calcWeight','calcRate','calcFx'].forEach(id=>$(id).oninput=calc);
+  $('backupBtn').onclick=()=>$('backupDialog').showModal();
+  $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),parcels},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-parcels-backup.json';a.click();URL.revokeObjectURL(a.href)};
+  $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const list=Array.isArray(data)?data:data.parcels;if(!Array.isArray(list))throw Error();if(!confirm('Импорт заменит текущие данные. Продолжить?'))return;parcels=list;save();alert('Данные восстановлены.')}catch{alert('Не удалось прочитать файл резервной копии.')}e.target.value=''};
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+  $('themeBtn').onclick=()=>{document.documentElement.classList.toggle('light');localStorage.setItem(THEME,document.documentElement.classList.contains('light')?'light':'dark');$('themeBtn').textContent=document.documentElement.classList.contains('light')?'🌙':'☀️'};
+  if(localStorage.getItem(THEME)==='light'){document.documentElement.classList.add('light');$('themeBtn').textContent='🌙'}
+  if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+  render();
+})();
 </script>
-</body></html>
+</body>
+</html>

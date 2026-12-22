@@ -1,20 +1,21 @@
 {
-  "name": "Pinduoduo Parcel Manager",
+  "id": "./",
+  "name": "Мои посылки — Pinduoduo",
   "short_name": "Мои посылки",
-  "description": "Личный менеджер посылок Pinduoduo",
+  "description": "Личный менеджер заказов и посылок Pinduoduo",
+  "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0b1220",
   "theme_color": "#101827",
-  "lang": "ru",
   "icons": [
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
